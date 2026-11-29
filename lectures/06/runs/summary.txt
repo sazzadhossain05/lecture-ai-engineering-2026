@@ -1,0 +1,15 @@
+step2_glossary                     [usage] input 624 tokens / output 152 tokens / model responses 2
+step3_fetch                        [usage] input 2,142 tokens / output 191 tokens / model responses 2
+step4_aws                          [usage] input 6,253 tokens / output 102 tokens / model responses 2
+basic_lecture2                     [usage] input 5,782 tokens / output 304 tokens / model responses 2
+impl_quiz_lecture2                 [usage] input 5,666 tokens / output 69 tokens / model responses 2
+impl_lecture5_tool_error           [usage] input 5,690 tokens / output 83 tokens / model responses 2
+impl_lecture99_tool_error_1        [usage] input 5,664 tokens / output 71 tokens / model responses 2
+impl_lecture99_tool_error_2        [usage] input 5,664 tokens / output 105 tokens / model responses 2
+impl_lecture99_tool_error_3        [usage] input 5,664 tokens / output 88 tokens / model responses 2
+impl_lecture99_return_1            [usage] input 5,664 tokens / output 76 tokens / model responses 2
+impl_lecture99_return_2            [usage] input 5,664 tokens / output 73 tokens / model responses 2
+impl_lecture99_return_3            [usage] input 5,664 tokens / output 113 tokens / model responses 2
+impl_lecture99_exception_1         [usage] input 5,664 tokens / output 71 tokens / model responses 2
+impl_lecture99_exception_2         [usage] input 5,664 tokens / output 95 tokens / model responses 2
+impl_lecture99_exception_3         [usage] input 5,664 tokens / output 88 tokens / model responses 2
