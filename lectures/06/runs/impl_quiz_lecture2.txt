@@ -1,0 +1,19 @@
+$ uv run python -m app.mcp_agent --trace "Give me one review question from Lecture 02."
+
+[server] glossary: starting with command (uv run python -m app.mcp_server)
+[server] fetch: starting with command (uvx mcp-server-fetch==2026.11.11 --no-readability-js)
+[server] aws: connecting to URL (https://knowledge-mcp.global.api.aws)
+[model] gemini-3.5-flash-lite
+[tools] MCP servers (app/mcp_servers.json)
+Here is a review question from Lecture 02:
+
+**What does Epoch mean?**
+
+Give it a try! Let me know your thoughts or if you'd like a hint on how to approach the concept. 
+
+(Lecture 2)
+
+--- trace ---
+[tool call]   glossary_make_quiz({'lecture': 2})
+[tool return] glossary_make_quiz -> {"question": "What does Epoch mean?", "answer": "One pass through the entire training dataset is one epoch. Too many epo…
+[usage] input 5,666 tokens / output 69 tokens / model responses 2
