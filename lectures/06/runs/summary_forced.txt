@@ -1,0 +1,12 @@
+impl_forced5_exception_1       [usage] input 8,570 tokens / output 108 tokens / model responses 3
+impl_forced5_exception_2       [usage] input 8,570 tokens / output 127 tokens / model responses 3
+impl_forced5_return_1          [usage] input 5,691 tokens / output 79 tokens / model responses 2
+impl_forced5_return_2          [usage] input 5,691 tokens / output 87 tokens / model responses 2
+impl_forced5_tool_error_1      [usage] input 5,704 tokens / output 91 tokens / model responses 2
+impl_forced5_tool_error_2      [usage] input 5,704 tokens / output 81 tokens / model responses 2
+impl_forced99_exception_1      [usage] input 5,652 tokens / output 118 tokens / model responses 2
+impl_forced99_exception_2      [usage] input 5,652 tokens / output 77 tokens / model responses 2
+impl_forced99_return_1         [usage] input 5,695 tokens / output 98 tokens / model responses 2
+impl_forced99_return_2         [usage] input 5,695 tokens / output 101 tokens / model responses 2
+impl_forced99_tool_error_1     [usage] input 5,708 tokens / output 83 tokens / model responses 2
+impl_forced99_tool_error_2     [usage] input 5,708 tokens / output 99 tokens / model responses 2
