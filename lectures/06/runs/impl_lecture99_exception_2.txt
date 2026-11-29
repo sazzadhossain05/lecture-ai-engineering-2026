@@ -1,0 +1,15 @@
+$ uv run python -m app.mcp_agent --trace "Create a quiz for Lecture 99."
+
+[server] glossary: starting with command (uv run python -m app.mcp_server --quiz-errors exception)
+[server] fetch: starting with command (uvx mcp-server-fetch==2026.11.11 --no-readability-js)
+[server] aws: connecting to URL (https://knowledge-mcp.global.api.aws)
+[model] gemini-3.5-flash-lite
+[tools] MCP servers (app/mcp_servers.json)
+Lecture 99 is not available in the course syllabus yet. The currently available lecture sessions are 01, 02, 03, 04, and 06. 
+
+If you would like a review question or quiz for one of the available lectures, please let me know which lecture number you'd like to test your knowledge on!
+
+--- trace ---
+[tool call]   glossary_get_lecture_summary({'lecture': 99})
+[tool return] glossary_get_lecture_summary -> Key points for Lecture 99 are not available yet. Available sessions: 01, 02, 03, 04, 06…
+[usage] input 5,664 tokens / output 95 tokens / model responses 2

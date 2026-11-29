@@ -1,0 +1,21 @@
+$ uv run python tools/lec06_error_paths.py
+
+=== mode: tool-error | make_quiz(lecture=99) called 1 time(s)
+--- call 1: retry prompt (RetryPromptPart)
+Error executing tool make_quiz: lecture=99 is out of range: the course has Lectures 1 to 13. Quizzes exist for Lectures 1, 2, 3, 4, 6. Do not guess another number; ask the learner which of these to use.
+
+Fix the errors and try again.
+--- outcome: the run finished normally
+
+=== mode: return | make_quiz(lecture=99) called 1 time(s)
+--- call 1: tool result (ToolReturnPart)
+lecture=99 is out of range: the course has Lectures 1 to 13. Quizzes exist for Lectures 1, 2, 3, 4, 6. Do not guess another number; ask the learner which of these to use.
+--- outcome: the run finished normally
+
+=== mode: exception | make_quiz(lecture=99) called 1 time(s)
+--- call 1: retry prompt (RetryPromptPart)
+Error executing tool make_quiz
+
+Fix the errors and try again.
+--- outcome: the run finished normally
+

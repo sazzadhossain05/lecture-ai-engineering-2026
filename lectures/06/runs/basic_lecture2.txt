@@ -1,0 +1,28 @@
+$ uv run python -m app.mcp_agent --trace "What do we learn in Lecture 2?"
+
+[server] glossary: starting with command (uv run python -m app.mcp_server)
+[server] fetch: starting with command (uvx mcp-server-fetch==2026.11.11 --no-readability-js)
+[server] aws: connecting to URL (https://knowledge-mcp.global.api.aws)
+[model] gemini-3.5-flash-lite
+[tools] MCP servers (app/mcp_servers.json)
+In **Lecture 2**, titled **Fine-Tuning and LoRA**, you will learn about:
+
+- **Pretraining vs. Fine-Tuning**: Understanding the differences between general language pretraining and task-specific fine-tuning, including when fine-tuning is (or is not) suitable (e.g., teaching output formats, tone, and behavior vs. adding new facts).
+- **Supervised Fine-Tuning (SFT)**: Training on input-output pairs and the importance of data quality and formatting.
+- **PEFT and LoRA**: Parameter-Efficient Fine-Tuning and how Low-Rank Adaptation significantly reduces GPU memory and storage requirements by training small low-rank matrices instead of all model parameters.
+- **QLORe & Quantization**: Understanding how 4-bit quantization interacts with LoRA adapters and weight memory.
+- **Overfitting**: Learning to check validation data performance and watch out for overfitting.
+
+**Homework / Exercise Hint:**
+For the hands-on exercise in Google Colab, you will train a small model (`Qwen3.5-0.8B`) on fictional FAQ data. To prepare, think about how formatting constraints (like enforcing a specific JSON schema) can be successfully embedded via SFT, and design your validation strategy carefully to test whether the model generalizes or simply memorizes the training data.
+
+Lecture 2
+
+--- trace ---
+[tool call]   glossary_get_lecture_summary({'lecture': 2})
+[tool return] glossary_get_lecture_summary -> # Lecture 02 Fine-Tuning and LoRA
+
+## Aims
+
+- Understand the difference between pretraining and fine-tuning, and when fi…
+[usage] input 5,782 tokens / output 304 tokens / model responses 2

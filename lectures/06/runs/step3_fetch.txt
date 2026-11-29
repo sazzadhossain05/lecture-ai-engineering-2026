@@ -1,0 +1,26 @@
+$ uv run python -m app.mcp_agent --trace "Summarize the opening section of https://modelcontextprotocol.io/ in Japanese in three lines"
+
+HTTP Request: GET https://modelcontextprotocol.io/robots.txt "HTTP/1.1 200 OK"
+HTTP Request: GET https://modelcontextprotocol.io/ "HTTP/1.1 307 Temporary Redirect"
+HTTP Request: GET https://modelcontextprotocol.io/robots.txt "HTTP/1.1 200 OK"
+HTTP Request: GET https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro.md "HTTP/1.1 200 OK"
+[server] glossary: starting with command (uv run python -m app.mcp_server)
+[server] fetch: starting with command (uvx mcp-server-fetch==2026.11.11 --no-readability-js)
+[model] gemini-3.5-flash-lite
+[tools] MCP servers (app/mcp_servers.json)
+Model Context Protocol（MCP）は、AIアプリケーションと外部システム（データソースやツールなど）を安全かつ標準的に接続するためのオープンソースのプロトコルです。
+電子機器における「USB-Cポート」のように機能し、ClaudeなどのAIがローカルファイルやデータベース、ワークフローなどにアクセスしてタスクを実行できるようにします。
+これにより、開発者は複雑な連携を毎回個別に実装する必要がなくなり、さまざまなAIアプリやツールエコシステム全体で一貫した拡張性が得られます。
+
+---
+
+*ヒント: MCPのコンセプトやサーバー/クライアントのアーキテクチャを理解するには、公式ドキュメントの「Architecture」セクションやサンプルコードを見て、どのようにJSON-RPCなどで通信しているかを分解してみるとスムーズに実装アプローチが掴めます。*
+
+Lecture 1
+
+--- trace ---
+[tool call]   fetch_fetch({'url': 'https://modelcontextprotocol.io/'})
+[tool return] fetch_fetch -> Contents of https://modelcontextprotocol.io/:
+> ## Documentation Index
+> Fetch the complete documentation index at: http…
+[usage] input 2,142 tokens / output 191 tokens / model responses 2

@@ -1,0 +1,21 @@
+$ uv run python -m app.mcp_agent --trace "What are the '3 levels' in the AIE2026 course homework?"
+
+[server] glossary: starting with command (uv run python -m app.mcp_server)
+[model] gemini-3.5-flash-lite
+[tools] MCP servers (app/mcp_servers.json)
+In the AIE2026 course, the homework is structured into **3 levels**:
+
+1. **Basic**: Review the lecture content.
+2. **Implementation**: Write your own code.
+3. **Advanced**: Research and experimentation.
+
+Completing **any one** of these levels is sufficient to complete the homework for that lecture, and as a rule, homework is not graded. 
+
+**Hint for your homework:** Choose the level that best matches your current time and confidence. If you are new to a concept, starting with the Basic or Implementation level is a great way to build confidence before tackling Advanced experimentation!
+
+Lecture 1
+
+--- trace ---
+[tool call]   glossary_search_glossary({'query': 'levels'})
+[tool return] glossary_search_glossary -> [{"term": "3 homework levels", "lecture": 1, "definition": "The structure of AIE2026 homework. There are three levels: \…
+[usage] input 624 tokens / output 152 tokens / model responses 2
