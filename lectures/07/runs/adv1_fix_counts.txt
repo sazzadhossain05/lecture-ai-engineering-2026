@@ -1,0 +1,6 @@
+calls: 10
+HTTP 200 returned to the app: 10
+HTTP 500 returned to the app: 0
+Gemini errors seen inside Lambda: 2
+retries: 2
+calls saved by a retry: 2
