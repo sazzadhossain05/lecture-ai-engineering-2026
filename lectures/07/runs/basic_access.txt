@@ -1,0 +1,17 @@
+Admin-only user creation (sign-up disabled):
+True
+Users in the pool:
+1
+API Gateway authorizer type on POST /chat:
+COGNITO_USER_POOLS
+Website bucket public access block:
+{
+    "BlockPublicAcls": true,
+    "IgnorePublicAcls": true,
+    "BlockPublicPolicy": true,
+    "RestrictPublicBuckets": true
+}
+Page without sign-in (HTTP status of the app URL):
+200
+Direct S3 object request (HTTP status):
+403
