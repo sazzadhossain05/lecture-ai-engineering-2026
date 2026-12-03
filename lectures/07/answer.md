@@ -275,8 +275,9 @@ Stop and report before applying Green, after measuring the canary, before applyi
 
 ## Cleanup
 
-<!-- Complete and push when done with AWS. If continuing beyond the deadline, record the planned cleanup date and update this section afterward. -->
-
-- Cleanup status (done / scheduled, with date): **scheduled for 2026-12-03**, right after this submission is pushed, with `bash lec07.sh cleanup` (saved destroy plan, apply, delete the state bucket, delete the Gemini secret). This section is updated and pushed when it is done.
-- Final `terraform destroy` line: (pending)
-- Final state bucket deletion line (redact the account ID): (pending)
+- Cleanup status: **done** on 2026-12-03 11:51 UTC (17:51 Dhaka time) with `bash lec07.sh cleanup`. The destroy was saved as a plan first (`terraform plan -destroy -out=day7.tfplan` → `Plan: 0 to add, 0 to change, 37 to destroy.`), read, and then applied from that file.
+- Final `terraform destroy` line: `Apply complete! Resources: 0 added, 0 changed, 37 destroyed.`
+- Resources left in the Terraform state afterwards: 0
+- Final state bucket deletion line: `Deleted bucket simplechat-tfstate-<ACCOUNT_ID>-us-east-1.`
+- Gemini API key secret deleted without recovery: `simplechat/gemini-api-key` (it cost about USD 0.40 per month while stored).
+- Saved outputs: `runs/cleanup_plan.txt`, `runs/cleanup_destroy.txt`, `runs/cleanup_state_bucket.txt`, `runs/cleanup_secret.txt`, `runs/cleanup_time.txt`.
