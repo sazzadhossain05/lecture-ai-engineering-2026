@@ -1,0 +1,5 @@
+Green passes only if all of these hold on the canary sample:
+  1. zero errors (status 200 for every Green call)
+  2. median Lambda duration of Green at most 2 x Blue (cold starts with Init Duration excluded)
+  3. every Green answer is complete (stopReason end_turn) and answers the question
+If Green has fewer than 3 calls in 30, invoke 30 more (at most 2 extra rounds) before deciding.
