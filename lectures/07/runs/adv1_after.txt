@@ -1,0 +1,9 @@
+Question: What is Amazon S3 versioning, and why is it useful?
+
+version=$LATEST status=200 model=gemini-3.5-flash-lite in=15 out=508 stop=MAX_TOKENS duration_ms=4586.95 init_ms=342.73
+   answer: **Amazon S3 Versioning** is a feature in Amazon Simple Storage Service (S3) that keeps multiple variants of an object in the same bucket.   When you enable versioning, S3 preserves the history of your objects. If you overwrite a file, delete a file, or modify it in any way, S3 does not overwrite the existing data. Instead, it creates a new, unique version of that object.  Here is a breakdown of how it works and why it is so useful.  ---  ### How Amazon S3 Versioning Works  1. **Unique Version IDs:** Every time you upload, replace, or delete an object, S3 assigns it a unique `VersionId`. 2. **T
+version=$LATEST status=500 model=gemini-3.5-flash-lite in=- out=- stop=- duration_ms=1876.02
+   answer: Internal server error
+   log: Error: HTTP Error 503: Service Unavailable
+version=$LATEST status=200 model=gemini-3.5-flash-lite in=15 out=549 stop=MAX_TOKENS duration_ms=2264.26
+   answer: **Amazon S3 Versioning** is a feature in Amazon Simple Storage Service (S3) that keeps multiple variants of an object in the same bucket.   When you enable versioning, S3 automatically assigns a unique version ID to every object (whether it is an image, document, code file, etc.) that you upload, modify, or delete.  Here is a breakdown of how it works and why it is so useful.  ---  ### How Amazon S3 Versioning Works  When versioning is enabled on a bucket: * **Overwrites create new versions:** If you upload a file named `report.pdf` and later upload a new file with the exact same name (`report
