@@ -20,7 +20,7 @@ Terraform will perform the following actions:
 
   # aws_api_gateway_integration.chat_post will be updated in-place
   ~ resource "aws_api_gateway_integration" "chat_post" {
-        id                      = "agi-75kaec4p68-z68ysu-POST"
+        id                      = "agi-<API_ID>-z68ysu-POST"
       ~ uri                     = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:<ACCOUNT_ID>:function:simplechat-chat/invocations" -> (known after apply)
         # (18 unchanged attributes hidden)
     }
@@ -28,7 +28,7 @@ Terraform will perform the following actions:
   # aws_api_gateway_stage.prod will be updated in-place
   ~ resource "aws_api_gateway_stage" "prod" {
       ~ deployment_id         = "ef8c4r" -> (known after apply)
-        id                    = "ags-75kaec4p68-prod"
+        id                    = "ags-<API_ID>-prod"
         tags                  = {}
         # (15 unchanged attributes hidden)
     }

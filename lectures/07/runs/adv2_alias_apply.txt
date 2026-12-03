@@ -5,13 +5,13 @@ aws_lambda_function.chat: Modifications complete after 7s [id=simplechat-chat]
 aws_lambda_alias.live: Creating...
 aws_lambda_alias.live: Creation complete after 0s [id=arn:aws:lambda:us-east-1:<ACCOUNT_ID>:function:simplechat-chat:live]
 aws_lambda_permission.api_gateway: Creating...
-aws_api_gateway_integration.chat_post: Modifying... [id=agi-75kaec4p68-z68ysu-POST]
+aws_api_gateway_integration.chat_post: Modifying... [id=agi-<API_ID>-z68ysu-POST]
 aws_lambda_permission.api_gateway: Creation complete after 1s [id=AllowAPIGatewayInvoke]
-aws_api_gateway_integration.chat_post: Modifications complete after 4s [id=agi-75kaec4p68-z68ysu-POST]
+aws_api_gateway_integration.chat_post: Modifications complete after 4s [id=agi-<API_ID>-z68ysu-POST]
 aws_api_gateway_deployment.chatbot: Creating...
 aws_api_gateway_deployment.chatbot: Creation complete after 1s [id=1enjh5]
-aws_api_gateway_stage.prod: Modifying... [id=ags-75kaec4p68-prod]
-aws_api_gateway_stage.prod: Modifications complete after 1s [id=ags-75kaec4p68-prod]
+aws_api_gateway_stage.prod: Modifying... [id=ags-<API_ID>-prod]
+aws_api_gateway_stage.prod: Modifications complete after 1s [id=ags-<API_ID>-prod]
 aws_api_gateway_deployment.chatbot (deposed object 5b3c1c6f): Destroying... [id=ef8c4r]
 aws_api_gateway_deployment.chatbot: Destruction complete after 0s
 Releasing state lock. This may take a few moments...
