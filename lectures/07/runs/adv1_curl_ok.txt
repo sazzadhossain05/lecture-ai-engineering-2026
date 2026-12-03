@@ -1,0 +1,17 @@
+{
+ "text": "A magical boy born from a giant peach sets off for Onigashima island with a talking dog, monkey, and pheasant to defeat a horde of evil ogres. \nAlong the way, he befriends the animals with dumplings and uses teamwork and bravery to battle the ogre chief. \nVictorious, Momotaro returns home a hero with the ogres' stolen treasure, bringing lasting peace and prosperity to his elderly parents and village.",
+ "finishReason": "STOP",
+ "usageMetadata": {
+  "promptTokenCount": 13,
+  "candidatesTokenCount": 90,
+  "totalTokenCount": 103,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 13
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "error": null
+}

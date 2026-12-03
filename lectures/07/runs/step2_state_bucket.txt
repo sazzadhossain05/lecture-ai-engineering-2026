@@ -1,0 +1,16 @@
+AWS account : <ACCOUNT_ID>
+Execution role     : arn:aws:sts::<ACCOUNT_ID>:assumed-role/AWSReservedSSO_Student_053d8c5f64d42a32/(session name omitted)
+Region     : us-east-1
+State bucket : simplechat-tfstate-<ACCOUNT_ID>-us-east-1
+
+Creating the bucket.
+
+Created terraform/backend.hcl:
+bucket       = "simplechat-tfstate-<ACCOUNT_ID>-us-east-1"
+key          = "simplechat/terraform.tfstate"
+region       = "us-east-1"
+encrypt      = true
+use_lockfile = true
+
+In the terraform directory, run:
+  terraform init -backend-config=backend.hcl

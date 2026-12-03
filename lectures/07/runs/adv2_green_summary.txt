@@ -1,0 +1,4 @@
+   update   aws_lambda_alias.live
+   update   aws_lambda_function.chat
+   resources replaced: 0 | deleted: 0
+Plan: 0 to add, 2 to change, 0 to destroy.

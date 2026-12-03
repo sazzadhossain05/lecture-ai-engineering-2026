@@ -1,0 +1,12 @@
+HTTP/2 401 
+content-type: application/json
+content-length: 26
+date: Thu, 03 Dec 2026 08:49:11 GMT
+x-amz-apigw-id: HzP5PGEsoAMEjUA=
+x-amzn-requestid: 783b51ab-47e2-4159-abee-3623f3149660
+access-control-allow-origin: *
+access-control-allow-headers: Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token
+x-amzn-errortype: UnauthorizedException
+x-cache: Error from cloudfront
+via: 1.1 <CLOUDFRONT_DOMAIN>.cloudfront.net (CloudFront)
+x-amz-cf-pop: BOM78-P9

@@ -1,0 +1,2 @@
+Apply complete! Resources: 0 added, 0 changed, 37 destroyed.
+      resources left in the state: 0

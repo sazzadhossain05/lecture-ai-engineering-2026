@@ -1,0 +1,22 @@
+aws_iam_role_policy.chat_lambda_gemini_secret: Creating...
+aws_iam_role_policy.chat_lambda_gemini_secret: Creation complete after 1s [id=simplechat-chat-lambda-role:gemini-secret-read]
+aws_lambda_function.chat: Modifying... [id=simplechat-chat]
+aws_lambda_function.chat: Still modifying... [id=simplechat-chat, 00m10s elapsed]
+aws_lambda_function.chat: Modifications complete after 13s [id=simplechat-chat]
+Releasing state lock. This may take a few moments...
+
+Apply complete! Resources: 1 added, 1 changed, 0 destroyed.
+
+Outputs:
+
+api_gateway_url = "https://<API_ID>.execute-api.us-east-1.amazonaws.com/prod/"
+aws_account_id = "<ACCOUNT_ID>"
+aws_region = "us-east-1"
+chat_api_endpoint = "https://<API_ID>.execute-api.us-east-1.amazonaws.com/prod/chat"
+chat_lambda_function_name = "simplechat-chat"
+cloudfront_distribution_id = "E1N6OWDSQ3KVFB"
+cloudfront_url = "https://<CLOUDFRONT_DOMAIN>.cloudfront.net"
+model_id = "gemini-3.5-flash-lite"
+user_pool_client_id = "<CLIENT_ID>"
+user_pool_id = "us-east-1_<POOL_ID>"
+website_bucket_name = "simplechat-web-<SUFFIX>"

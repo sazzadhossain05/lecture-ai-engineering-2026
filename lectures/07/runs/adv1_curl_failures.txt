@@ -1,0 +1,9 @@
+1) Bedrock role name 'assistant' in the history:
+HTTP 200
+  None - 
+2) Bedrock field inferenceConfig/maxTokens instead of generationConfig/maxOutputTokens:
+HTTP 400
+  INVALID_ARGUMENT - Invalid JSON payload received. Unknown name "inferenceConfig": Cannot find field.
+3) No API key header:
+HTTP 403
+  PERMISSION_DENIED - Permission denied on the service.

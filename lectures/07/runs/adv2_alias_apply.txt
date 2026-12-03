@@ -1,0 +1,34 @@
+aws_lambda_permission.api_gateway: Destroying... [id=AllowAPIGatewayInvoke]
+aws_lambda_permission.api_gateway: Destruction complete after 1s
+aws_lambda_function.chat: Modifying... [id=simplechat-chat]
+aws_lambda_function.chat: Modifications complete after 7s [id=simplechat-chat]
+aws_lambda_alias.live: Creating...
+aws_lambda_alias.live: Creation complete after 0s [id=arn:aws:lambda:us-east-1:<ACCOUNT_ID>:function:simplechat-chat:live]
+aws_lambda_permission.api_gateway: Creating...
+aws_api_gateway_integration.chat_post: Modifying... [id=agi-<API_ID>-z68ysu-POST]
+aws_lambda_permission.api_gateway: Creation complete after 1s [id=AllowAPIGatewayInvoke]
+aws_api_gateway_integration.chat_post: Modifications complete after 4s [id=agi-<API_ID>-z68ysu-POST]
+aws_api_gateway_deployment.chatbot: Creating...
+aws_api_gateway_deployment.chatbot: Creation complete after 1s [id=1enjh5]
+aws_api_gateway_stage.prod: Modifying... [id=ags-<API_ID>-prod]
+aws_api_gateway_stage.prod: Modifications complete after 1s [id=ags-<API_ID>-prod]
+aws_api_gateway_deployment.chatbot (deposed object 5b3c1c6f): Destroying... [id=ef8c4r]
+aws_api_gateway_deployment.chatbot: Destruction complete after 0s
+Releasing state lock. This may take a few moments...
+
+Apply complete! Resources: 3 added, 3 changed, 2 destroyed.
+
+Outputs:
+
+api_gateway_url = "https://<API_ID>.execute-api.us-east-1.amazonaws.com/prod/"
+aws_account_id = "<ACCOUNT_ID>"
+aws_region = "us-east-1"
+chat_api_endpoint = "https://<API_ID>.execute-api.us-east-1.amazonaws.com/prod/chat"
+chat_lambda_function_name = "simplechat-chat"
+chat_lambda_latest_version = "1"
+cloudfront_distribution_id = "E1N6OWDSQ3KVFB"
+cloudfront_url = "https://<CLOUDFRONT_DOMAIN>.cloudfront.net"
+model_id = "us.amazon.nova-lite-v1:0"
+user_pool_client_id = "<CLIENT_ID>"
+user_pool_id = "us-east-1_<POOL_ID>"
+website_bucket_name = "simplechat-web-<SUFFIX>"

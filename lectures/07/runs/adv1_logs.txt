@@ -1,0 +1,10 @@
+2026-12-03T09:16:13 Using model: gemini-3.5-flash-lite
+2026-12-03T09:16:16 Gemini response: {"finishReason": "MAX_TOKENS", "usageMetadata": {"promptTokenCount": 15, "candidatesTokenCount": 508, "totalTokenCount": 523, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 15}], "serviceTier": "standard"}}
+2026-12-03T09:16:16 REPORT RequestId: 2ba7cbf4-54ce-42ab-b40a-22c17e61ccf8	Duration: 4586.95 ms	Billed Duration: 4930 ms	Memory Size: 128 MB	Max Memory Used: 92 MB	Init Duration: 342.73 ms
+2026-12-03T09:16:23 Using model: gemini-3.5-flash-lite
+2026-12-03T09:16:25 Gemini HTTP error: 503 {
+2026-12-03T09:16:25 Error: HTTP Error 503: Service Unavailable
+2026-12-03T09:16:25 REPORT RequestId: 28631df8-531d-4758-973d-19e0f8567bbe	Duration: 1876.02 ms	Billed Duration: 1877 ms	Memory Size: 128 MB	Max Memory Used: 92 MB
+2026-12-03T09:16:33 Using model: gemini-3.5-flash-lite
+2026-12-03T09:16:35 Gemini response: {"finishReason": "MAX_TOKENS", "usageMetadata": {"promptTokenCount": 15, "candidatesTokenCount": 549, "totalTokenCount": 564, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 15}], "serviceTier": "standard"}}
+2026-12-03T09:16:35 REPORT RequestId: 090870b1-cca4-4da6-90e3-9e4ecff116ef	Duration: 2264.26 ms	Billed Duration: 2265 ms	Memory Size: 128 MB	Max Memory Used: 92 MB

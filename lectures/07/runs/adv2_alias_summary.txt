@@ -1,0 +1,8 @@
+   replace  aws_api_gateway_deployment.chatbot
+   update   aws_api_gateway_integration.chat_post
+   update   aws_api_gateway_stage.prod
+   create   aws_lambda_alias.live
+   update   aws_lambda_function.chat
+   replace  aws_lambda_permission.api_gateway
+   resources replaced: 2 | deleted: 0
+Plan: 3 to add, 3 to change, 2 to destroy.

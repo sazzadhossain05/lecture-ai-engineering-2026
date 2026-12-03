@@ -1,0 +1,4 @@
+| Version | Calls | Errors | Model | Median duration (ms, warm) | Cold starts | Median output tokens | Stop reasons |
+|---|---|---|---|---|---|---|---|
+| Blue (v1) | 56 | 0 | us.amazon.nova-lite-v1:0 | 549 | 0 | 52.0 | end_turn |
+| Green (v2) | 4 | 0 | us.amazon.nova-micro-v1:0 | 478 | 1 | 54.0 | end_turn |

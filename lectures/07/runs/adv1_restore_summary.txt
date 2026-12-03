@@ -1,0 +1,4 @@
+   delete   aws_iam_role_policy.chat_lambda_gemini_secret
+   update   aws_lambda_function.chat
+   resources replaced: 0 | deleted: 1
+Plan: 0 to add, 1 to change, 1 to destroy.

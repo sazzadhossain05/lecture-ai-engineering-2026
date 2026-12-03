@@ -1,0 +1,11 @@
+lec07
+ M simplechat/lambda/index.py
+?? .python-version
+?? lec05_more.sh
+?? lec06_more.sh
+?? lec06_run.sh
+?? lec07.sh
+?? lectures/07/runs/adv22_canary_calls.txt
+?? lectures/07/runs/adv22_final_status.txt
+No changes. Your infrastructure matches the configuration.
+exit=0

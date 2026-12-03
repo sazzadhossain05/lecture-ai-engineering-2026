@@ -1,0 +1,6 @@
+aws_lambda_alias.live: Refreshing state... [id=arn:aws:lambda:us-east-1:<ACCOUNT_ID>:function:simplechat-chat:live]
+  # aws_lambda_alias.live will be updated in-place
+  ~ resource "aws_lambda_alias" "live" {
+      ~ function_version = "2" -> "1"
+Plan: 0 to add, 1 to change, 0 to destroy.
+exit=2
