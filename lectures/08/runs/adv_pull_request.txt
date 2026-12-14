@@ -1,0 +1,1 @@
+#8 Remove citation instruction to test the gate (lec08-gate-test -> lec08, OPEN)

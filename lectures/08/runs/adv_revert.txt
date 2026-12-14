@@ -1,0 +1,6 @@
+$ git log --oneline -2
+53ed6d9 Revert "Remove citation instruction to test the gate"
+855eb55 Remove citation instruction to test the gate
+
+$ git diff lec08 -- app/agent.py
+(empty: app/agent.py is the same as on lec08)
