@@ -1,0 +1,24 @@
+$ uv run --with mlflow==3.18.0 python -m app.gate --name step1-reference 
+
+2026/12/14 03:51:18 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/12/14 03:51:18 INFO mlflow.store.db.utils: Updating database tables
+[config] model gemini-3.5-flash-lite / instructions 28311a20723b / evaluation set data/eval/lec08_regression.jsonl v1 / commit 5457dff
+[stage0] Run tests without calling the LLM.
+  30 passed in 4.30s
+  Changed since baseline: none
+[stage1] Measure 3 regression cases with the LLM.
+  lec01-5steps   Citation ✓  Search ✓  No search error ✓  Expected lecture ✓  → pass (2 model responses, 3.4 s)
+  lec02-lora     Citation ✓  Search ✓  No search error ✓  Expected lecture ✓  → pass (2 model responses, 2.1 s)
+  lec03-loop     Citation ✓  Search ✓  No search error ✓  Expected lecture ✓  → pass (3 model responses, 4.0 s)
+[summary]
+  pass_rate: 1.00
+  citation_rate: 1.00
+  search_error_rate: 0.00
+  requests_per_question: 2.33
+  Latency: mean 3.2 s, median 3.4 s, max 4.0 s
+[decision] All regression cases passed.
+[run] Saved to MLflow (experiment: lec08-gate / run: step1-reference)
+  To view it, run this in a separate terminal:
+  uv run --with mlflow==3.18.0 mlflow server --backend-store-uri sqlite:///.cache/mlflow/mlflow.db --port 5000
+2026/12/14 03:51:47 INFO mlflow.tracing.export.async_export_queue: Flushing the async trace logging queue before program exit. This may take a while...
+exit code: 0

@@ -1,0 +1,2 @@
+$ git diff app/agent.py
+(an empty diff means the file is restored)
