@@ -1,0 +1,1 @@
+71e4333 Add GitHub Actions workflow for quality gate

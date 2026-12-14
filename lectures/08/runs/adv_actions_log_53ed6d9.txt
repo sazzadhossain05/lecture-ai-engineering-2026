@@ -1,0 +1,18 @@
+[config] model gemini-3.5-flash-lite / instructions 28311a20723b / evaluation set data/eval/lec08_regression.jsonl v1 / commit f0ef93a
+[stage0] Run tests without calling the LLM.
+  32 passed, 1 warning in 2.78s
+  Changed since baseline: none
+[decision] Stage 0 passed (stage 1 was skipped).
+[config] model gemini-3.5-flash-lite / instructions 28311a20723b / evaluation set data/eval/lec08_regression.jsonl v1 / commit f0ef93a
+[stage0] Run tests without calling the LLM.
+  32 passed, 1 warning in 2.60s
+  Changed since baseline: none
+[stage1] Measure 3 regression cases with the LLM.
+  lec01-5steps   Citation ✓  Search ✓  No search error ✓  Expected lecture ✓  Cited pages ✓  → pass (2 model responses, 1.8 s)
+  lec02-lora     Citation ✓  Search ✓  No search error ✓  Expected lecture ✓  Cited pages ✓  → pass (2 model responses, 1.4 s)
+  lec03-loop     Citation ✓  Search ✓  No search error ✓  Expected lecture ✓  Cited pages ✓  → pass (3 model responses, 2.6 s)
+[summary]
+  pass_rate: 1.00
+  citation_rate: 1.00
+  Latency: mean 1.9 s, median 1.8 s, max 2.6 s
+[decision] All regression cases passed.

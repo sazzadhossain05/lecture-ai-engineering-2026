@@ -1,0 +1,25 @@
+$ uv run --with mlflow==3.18.0 python -m app.gate --name no-citations 
+
+[config] model gemini-3.5-flash-lite / instructions 189ff346c6ad / evaluation set data/eval/lec08_regression.jsonl v1 / commit 5457dff (uncommitted changes)
+[stage0] Run tests without calling the LLM.
+  30 passed in 4.36s
+  Changed since baseline: Instructions
+[stage1] Measure 3 regression cases with the LLM.
+  lec01-5steps   Citation ✗  Search ✓  No search error ✓  Expected lecture ✗  → fail (2 model responses, 2.5 s)
+      Answer excerpt: According to Lecture 01, AI engineering is a cycle consisting of the following f…
+  lec02-lora     Citation ✗  Search ✓  No search error ✓  Expected lecture ✗  → fail (2 model responses, 2.2 s)
+      Answer excerpt: According to Lecture 02 (pages 51 and 52), LoRA:  * **Freezes:** The original we…
+  lec03-loop     Citation ✗  Search ✓  No search error ✓  Expected lecture ✗  → fail (2 model responses, 2.3 s)
+      Answer excerpt: According to Lecture 03 (specifically Part 2, page 12), the agent loop works by …
+[summary]
+  pass_rate: 0.00
+  citation_rate: 0.00
+  search_error_rate: 0.00
+  requests_per_question: 2.00
+  Latency: mean 2.3 s, median 2.3 s, max 2.5 s
+[decision] 3 regression cases failed. The gate stopped this change.
+[run] Saved to MLflow (experiment: lec08-gate / run: no-citations)
+  To view it, run this in a separate terminal:
+  uv run --with mlflow==3.18.0 mlflow server --backend-store-uri sqlite:///.cache/mlflow/mlflow.db --port 5000
+2026/12/14 03:52:55 INFO mlflow.tracing.export.async_export_queue: Flushing the async trace logging queue before program exit. This may take a while...
+exit code: 1

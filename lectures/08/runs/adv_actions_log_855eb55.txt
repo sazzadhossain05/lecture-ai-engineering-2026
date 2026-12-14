@@ -1,0 +1,22 @@
+[config] model gemini-3.5-flash-lite / instructions 189ff346c6ad / evaluation set data/eval/lec08_regression.jsonl v1 / commit 902fa3a
+[stage0] Run tests without calling the LLM.
+  32 passed, 1 warning in 2.14s
+  Changed since baseline: Instructions
+[decision] Stage 0 passed (stage 1 was skipped).
+[config] model gemini-3.5-flash-lite / instructions 189ff346c6ad / evaluation set data/eval/lec08_regression.jsonl v1 / commit 902fa3a
+[stage0] Run tests without calling the LLM.
+  32 passed, 1 warning in 2.27s
+  Changed since baseline: Instructions
+[stage1] Measure 3 regression cases with the LLM.
+  lec01-5steps   Citation ✗  Search ✓  No search error ✓  Expected lecture ✗  Cited pages ✓  → fail (2 model responses, 1.7 s)
+      Answer excerpt: As described in Lecture 01, AI engineering is a cycle consisting of the followin…
+  lec02-lora     Citation ✗  Search ✓  No search error ✓  Expected lecture ✗  Cited pages ✓  → fail (2 model responses, 1.5 s)
+      Answer excerpt: According to Lecture 02, LoRA does the following:  * **Freezes:** The original w…
+  lec03-loop     Citation ✗  Search ✓  No search error ✓  Expected lecture ✗  Cited pages ✓  → fail (3 model responses, 2.7 s)
+      Answer excerpt: Lecture 03 describes the agent loop primarily as a mechanism where **tool result…
+[summary]
+  pass_rate: 0.00
+  citation_rate: 0.00
+  Latency: mean 2.0 s, median 1.7 s, max 2.7 s
+[decision] 3 regression cases failed. The gate stopped this change.
+##[error]Process completed with exit code 1.
