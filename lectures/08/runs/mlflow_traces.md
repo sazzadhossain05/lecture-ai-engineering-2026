@@ -200,3 +200,44 @@ Agent.run_sync  (3641 ms)
 Answer starts: Lecture 03 describes the agent loop primarily as a mechanism where **tool results are fed back to the model automatically** (Lecture 3, translated PDF p. 12). 
 
 Specifically, the loop involves three k
+
+## 6. new-rule (3 traces; the first 3 are shown)
+
+Question: What are the five stages of AI engineering described in Lecture 01?
+```text
+Agent.run_sync  (2578 ms)
+  Agent.run  (2500 ms)
+    GoogleModel.request  (756 ms)
+    search_materials  (730 ms)  -> 5 results: Lecture 1 · translated PDF p.34; Lecture 1 · translated PDF p.54; Lecture 1 · translated PDF p.51; Lecture 1 · translated PDF p.63; Lecture 1 · translated PDF p.53
+    GoogleModel.request  (1000 ms)
+```
+Answer starts: According to Lecture 01, AI engineering is a cycle consisting of the following five stages (Lecture 1 · translated PDF p.34):
+
+1. **Problem formulation** (e.g., defining inputs and outputs, defining e
+
+Question: According to Lecture 02, what does LoRA freeze and what does it train?
+```text
+Agent.run_sync  (2028 ms)
+  Agent.run  (2021 ms)
+    GoogleModel.request  (405 ms)
+    search_materials  (533 ms)  -> 5 results: Lecture 2 · Japanese source p.52 · corresponding translated PDF p.75; Lecture 2 · Japanese source p.60; Lecture 2 · Japanese source p.51; Lecture 2 · Japanese source p.61; Lecture 2 · Japanese source p.54
+    GoogleModel.request  (1063 ms)
+```
+Answer starts: According to Lecture 02 (Lecture 2 · Japanese source p.52/p.51), LoRA:
+
+* **Freezes:** The original base model weights ($W$).
+* **Trains:** Only a small change or delta represented by small, thin matr
+
+Question: How did Lecture 03 describe the loop in an agent?
+```text
+Agent.run_sync  (3345 ms)
+  Agent.run  (3326 ms)
+    GoogleModel.request  (375 ms)
+    search_materials  (546 ms)  -> 5 results: Lecture 3 · translated PDF p.12; Lecture 3 · translated PDF p.18; Lecture 3 · translated PDF p.20; Lecture 3 · translated PDF p.4; Lecture 3 · translated PDF p.21
+    GoogleModel.request  (445 ms)
+    search_materials  (509 ms)  -> 5 results: Lecture 3 · translated PDF p.12; Lecture 3 · translated PDF p.10; Lecture 3 · translated PDF p.23; Lecture 3 · translated PDF p.25; Lecture 3 · translated PDF p.26
+    GoogleModel.request  (1433 ms)
+```
+Answer starts: According to Lecture 03, the agent loop is described as a process where **tool results are fed back to the model automatically** (Lecture 3, p. 12). 
+
+The mechanics of this loop involve three main com

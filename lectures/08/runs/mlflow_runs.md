@@ -11,6 +11,7 @@ Read back from the local MLflow tracking database. The 12-character values are t
 | 3 | restored | 2026-12-14 03:53 | fail | stage1 | gemini-3.5-flash-lite | gemini-3.5-flash-lite | 28311a20723b | e67806e80b63 | 2cb6cb94c02c | 842df824d9ab | 1 | 5457dff |
 | 4 | backup-model | 2026-12-14 03:54 | fail | stage1 | gemini-3.1-flash-lite | gemini-3.1-flash-lite | 28311a20723b | e67806e80b63 | 2cb6cb94c02c | 842df824d9ab | 3 | 5457dff |
 | 5 | main-model-3-rounds | 2026-12-14 03:56 | pass | stage1 | gemini-3.5-flash-lite | gemini-3.5-flash-lite | 28311a20723b | e67806e80b63 | 2cb6cb94c02c | 842df824d9ab | 3 | 5457dff |
+| 6 | new-rule | 2026-12-14 03:57 | pass | stage1 | gemini-3.5-flash-lite | gemini-3.5-flash-lite | 28311a20723b | e67806e80b63 | 2cb6cb94c02c | 842df824d9ab | 1 | 95f5de1 |
 
 ## Measurements
 
@@ -21,3 +22,4 @@ Read back from the local MLflow tracking database. The 12-character values are t
 | 3 | restored | 3 | 0.67 | 0.67 | 0.67 | - | 0.00 | 2.33 | 1.33 | 2.7 / 2.1 / 3.8 | 9714 | 651 | 3238 | 0.0045 |
 | 4 | backup-model | 9 | 0.78 ± 0.19 | 0.78 ± 0.19 | 0.78 | - | 0.00 | 2.00 | 1.00 | 5.7 / 4.9 / 12.6 | 20044 | 2039 | 2227 | 0.0081 |
 | 5 | main-model-3-rounds | 9 | 1.00 ± 0.00 | 1.00 ± 0.00 | 1.00 | - | 0.00 | 2.33 | 1.33 | 2.7 / 2.3 / 4.2 | 30353 | 1969 | 3373 | 0.0140 |
+| 6 | new-rule | 3 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 2.33 | 1.33 | 2.7 / 2.6 / 3.4 | 10023 | 557 | 3341 | 0.0044 |
