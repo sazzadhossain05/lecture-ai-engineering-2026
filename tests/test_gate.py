@@ -105,3 +105,29 @@ def test_primary_citation_with_a_linked_translation():
     citation = 'Lecture 2 · Japanese source p. 52 · translated PDF p.75'
     match = gate.CITATION.search(citation)
     assert (int(match["lecture"]), int(match["page"])) == (2, 52)
+
+
+def test_cited_pages_rule():
+    """Lecture 08 implementation: cited pages must be among the retrieved pages."""
+    searched, pages = ["search_materials"], {(2, 51), (2, 52)}
+
+    def rule(answer, retrieved=pages):
+        return gate.check_answer(answer, searched, [], 2, retrieved)["cited_pages_retrieved"]
+
+    assert rule("Lecture 2 · translated PDF, p. 52")
+    assert not rule("Lecture 2 · translated PDF, p. 99")              # invented page
+    assert rule("Lecture 2 · translated PDF, p. 51, p. 52")           # list
+    assert not rule("Lecture 2 · PDF p.51, p.53")                     # second page not retrieved
+    assert rule("Lecture 2 · PDF p.51–52")                            # range
+    assert not rule("Lecture 2 · PDF p.51–53")                        # range reaches page 53
+    assert not rule("Lecture 3 · PDF p.52")                           # right page, wrong lecture
+    assert rule("Lecture 2 · Japanese source p. 52 · translated PDF p.75")  # primary page only
+    assert rule("Lecture 2 · PDF p.52, 6 stages in total")            # bare number is not a page
+    assert rule("No citation at all")                                 # nothing to check here
+
+
+def test_cited_pages_rule_in_a_case(monkeypatch):
+    monkeypatch.setattr("app.retrieval.search", lambda *args, **kwargs: [HIT])
+    r = gate.run_case(agent_module.agent, CASE, fake_model("LoRA freezes the base weights. (Lecture 2 · translated PDF, p. 99)"))
+    assert r["checks"]["citation"] and r["checks"]["expected_lecture"]
+    assert not r["checks"]["cited_pages_retrieved"] and not r["passed"]

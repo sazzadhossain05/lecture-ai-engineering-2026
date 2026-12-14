@@ -34,7 +34,40 @@ EXPERIMENT = "lec08-gate"
 
 # Match the citation supplied by the localized DB, or the plain Lecture N / PDF p.N fallback.
 CITATION = re.compile('(?i)\\bLecture\\s+(?P<lecture>\\d+)\\s*[·•,:–-]?\\s*(?:(?:translated\\ PDF|Japanese\\ source|PDF)\\s*[,،:]?\\s*)?(?:p(?:age)?\\.?)\\s*(?P<page>\\d+)')
-CHECK_NAMES = {'citation': 'Citation', 'searched': 'Search', 'no_search_error': 'No search error', 'expected_lecture': 'Expected lecture'}
+CHECK_NAMES = {'citation': 'Citation', 'searched': 'Search', 'no_search_error': 'No search error', 'expected_lecture': 'Expected lecture', 'cited_pages_retrieved': 'Cited pages'}
+
+# Pages listed after a citation: ", p. 52", " and p. 53", or a range such as "–53".
+# A bare number after a comma is not read as a page, so "p. 5, 6 stages" does not add page 6.
+MORE_PAGES = re.compile(r"\s*(?:(?:,|;|&|\band\b)\s*p(?:age)?\.?\s*(?P<page>\d+)|[–—-]\s*(?P<end>\d+))(?!\d)", re.IGNORECASE)
+MAX_RANGE = 20  # A longer "range" is more likely a different number than a page span.
+
+
+def cited_pages(answer: str) -> set[tuple[int, int]]:
+    """Return every (lecture, page) pair cited in the answer.
+
+    CITATION finds "Lecture N ... p. N". Pages that follow it in a list or a range belong
+    to the same lecture. In a linked citation such as "Lecture 2 · Japanese source p. 52 ·
+    translated PDF p.75", only the primary page (52) counts, which is how run_case also
+    reads the search results.
+    """
+    pages = set()
+    for match in CITATION.finditer(answer):
+        lecture, last = int(match["lecture"]), int(match["page"])
+        pages.add((lecture, last))
+        position = match.end()
+        while more := MORE_PAGES.match(answer, position):
+            if more["page"]:
+                last = int(more["page"])
+                pages.add((lecture, last))
+            else:
+                end = int(more["end"])
+                if not last < end <= last + MAX_RANGE:
+                    break  # Not a page range, for example "p. 52 - 3 steps"
+                pages.update((lecture, page) for page in range(last + 1, end + 1))
+                last = end
+            position = more.end()
+    return pages
+
 
 # Inputs that determine an answer, mapped to the fields recorded in an MLflow run.
 CATEGORIES = {
@@ -156,13 +189,16 @@ def check_answer(answer: str, called: list[str], search_errors: list[str], expec
 
     retrieved contains pairs of (lecture, cited page) returned by search.
     """
-    cited = {int(match["lecture"]) for match in CITATION.finditer(answer)}
-    # TODO(Lecture 08 implementation): Check that cited pages are in retrieved.
+    pages = cited_pages(answer)
+    cited = {lecture for lecture, _ in pages}
     return {
         "citation": bool(cited),
         "searched": "search_materials" in called,
         "no_search_error": not search_errors,
         "expected_lecture": expect_lecture in cited,
+        # Lecture 08 implementation: every cited page must be a page that search returned.
+        # With no citation this rule has nothing to check; the citation rule already fails then.
+        "cited_pages_retrieved": pages <= retrieved,
     }
 
 
@@ -250,6 +286,7 @@ def summarize(rounds: list[list[dict]]) -> dict:
         "pass_rate": statistics.mean(r["passed"] for r in flat),
         "citation_rate": rate("citation"),
         "expected_lecture_rate": rate("expected_lecture"),
+        "cited_pages_rate": rate("cited_pages_retrieved"),
         "search_error_rate": 1 - rate("no_search_error"),
         "requests_per_question": per_question("requests"),
         "searches_per_question": per_question("searches"),
